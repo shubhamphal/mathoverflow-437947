@@ -1,0 +1,34 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow437947.wonderfulCompactification_hasFaithfulTorusAction_iff",
+    "Mathoverflow437947.wonderfulCompactification_isToric_iff",
+    "Mathoverflow437947.wonderfulCompactification_isToric_iff_faithfulMaxTorus",
+    "Mathoverflow437947.isCoordinateAligned_iff_distributive",
+    "Mathoverflow437947.wonderfulCompactification_isToric_iff_distributive",
+    "Mathoverflow437947.biregularIso_of_eq_blownUpLocus",
+    "Mathoverflow437947.postnikov_booleanization",
+    "Mathoverflow437947.maximalBuildingSet_aligned_dichotomy",
+    "Mathoverflow437947.maximalBuildingSet_isToric_iff",
+    "Mathoverflow437947.minimalBuildingSet_isBuildingSet",
+    "Mathoverflow437947.graphicMinimal_aligned_iff_hasBlockHostTree",
+    "Mathoverflow437947.graphicMinimal_isToric_iff_hasBlockHostTree",
+    "Mathoverflow437947.braidArrangement_aligned_and_grading",
+    "Mathoverflow437947.braidArrangement_isToric_iff",
+    "Mathoverflow437947.rankThree_aligned_iff",
+    "Mathoverflow437947.rankThree_isToric_iff",
+    "Mathoverflow437947.exists_large_frameDisjoint_permutohedral_minimal",
+    "Mathoverflow437947.exists_large_frameDisjoint_permutohedral_toric",
+    "Mathoverflow437947.exists_latticeIso_nine_minimal_sep",
+    "Mathoverflow437947.exists_latticeIso_nine_minimal_toric_sep",
+    "Mathoverflow437947.latticeIso_minimal_aligned_iff_of_le_eight",
+    "Mathoverflow437947.latticeIso_minimal_isToric_iff_of_le_eight"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

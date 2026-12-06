@@ -1,0 +1,197 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "When Is a Wonderful Compactification a Toric Variety? (MathOverflow 437947)"
+  description: >-
+    Complete, self-contained Lean 4 resolution of MathOverflow question 437947
+    (posed by Aidan on January 5, 2023; comment by Vladimir Dotsenko on
+    April 15, 2025), characterizing when the De Concini-Procesi wonderful
+    compactification Y_{A, G} of an essential finite central hyperplane
+    arrangement A in C^n (n >= 1) with respect to a building set G is a
+    projective toric variety, paired with paper/mathoverflow_437947.tex.
+    Establishes (1) the exact effective torus-rank theorem (Y_{A, G} admits a
+    faithful regular (C^*)^r-action iff G admits a compatible (r + 1)-grading),
+    the main geometric toric iff (coordinate-alignment of G_bl), and automatic
+    orbit density; (2) the basis-free distributive generated-sublattice
+    criterion and canonical Postnikov nestohedral Booleanization biregular
+    isomorphism; (3) the maximal-building-set dichotomy (|A| = n for n >= 3),
+    the arboreal block-host-tree classification for graphic arrangements
+    A(Gamma), and vanishing effective torus rank for braid arrangements A(K_m)
+    (m >= 4) under all building sets; and (4) the rank-3 criterion, arbitrarily
+    large non-supersolvable frame-disjoint arrangements with permutohedral
+    minimal compactification (n >= 3), and the sharp (n, |A|) = (3, 9) failure
+    of intersection-lattice and Chow-ring invariance.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.AG", "math.CO"]
+  msc2020: ["14M25", "14N20", "52C35", "05B35", "14L30"]
+
+sources:
+  - title: "When Is a Wonderful Compactification a Toric Variety?"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_437947.tex"
+    relationship: "other"
+    note: "Complete geometric, lattice-theoretic, and combinatorial resolution of MathOverflow question 437947 establishing effective torus rank, coordinate-alignment and distributive-sublattice characterizations, Postnikov nestohedral Booleanization, the G_max dichotomy, the arboreal graphic host-tree classification and braid rigidity, frame-disjoint non-supersolvable permutohedral minimal models, and sharp (3, 9) failure of matroid invariance, in paper/mathoverflow_437947.tex and paper/mathoverflow_437947.pdf."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "When is a wonderful compactification a toric variety?"
+    contributors:
+      - name: "Aidan"
+        role: "problem-proposer"
+    id: "https://mathoverflow.net/questions/437947"
+    type: "web post"
+    location: "https://mathoverflow.net/questions/437947"
+    relationship: "background"
+    note: "Original MathOverflow question 437947 posed by Aidan on January 5, 2023 (with a comment by Vladimir Dotsenko on April 15, 2025), asking for a condition on a central hyperplane arrangement A and a De Concini-Procesi building set G characterizing when the wonderful compactification Y_{A, G} is a toric variety."
+
+environment:
+  language: "lean4"
+  language_version: "leanprover/lean4:v4.35.0-rc2"
+  build_command: "lake build"
+  dependencies:
+    - name: "mathlib"
+      url: "https://github.com/leanprover-community/mathlib4"
+      version: "v4.35.0-rc2"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system discovering and formalizing the UFD projective descent, recursive Lipschitz-dimension and De Concini-Procesi localization fiber bound, exact effective torus-rank and coordinate-alignment characterization, Birkhoff distributive generated-sublattice equivalence, Postnikov nestohedral Booleanization biregular isomorphism, G_max dichotomy, Rado matroid-transversal graphic block-host-tree classification and braid rigidity, frame-disjoint non-supersolvable permutohedral minimal arrangements, and sharp (3, 9) intersection-lattice non-invariance in Mathoverflow437947.lean, and performing independent referee, comparator, and companion AMS LaTeX paper verification."
+      cost:
+        wall_time: "approximately 5 hours end-to-end"
+
+fidelity:
+  sorry_count: 0
+  axiom_count: 0
+  notes: "Zero sorry, zero custom axioms (strictly standard Lean kernel axioms propext, Classical.choice, and Quot.sound), zero native_decide/decide, zero set_option or linter suppressions; all 22 exported theorems verified against the standalone pure-Mathlib Challenge.lean specification via official Lean 4 comparator (enable_nanoda: true)."
+
+review:
+  status: "reviewed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Independently audited for definition fidelity to MathOverflow question 437947 and De Concini-Procesi (1995), non-vacuity across all boundary cases (n = 1, n = 2, X = bot, codim X = 1), exact kernel replay of all 22 exported theorems via Lean 4 comparator, and full alignment with the 19-page companion paper paper/mathoverflow_437947.pdf."
+
+alignment:
+  statements:
+    - source: "Theorem 1.2 (effective torus rank)"
+      lean: "Mathoverflow437947.wonderfulCompactification_hasFaithfulTorusAction_iff"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Proves that for every n >= 1, essential arrangement A in C^n, building set G of A, and r >= 0, Y_{A, G} admits a faithful regular (C^*)^r-action if and only if G admits a compatible (r + 1)-grading."
+    - source: "Theorem 1.1 ((1) <=> (3), main characterization)"
+      lean: "Mathoverflow437947.wonderfulCompactification_isToric_iff"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Main resolution of MathOverflow 437947: proves that for every n >= 1, essential central hyperplane arrangement A in C^n, and De Concini-Procesi building set G of A, Y_{A, G} is a projective toric variety if and only if G is coordinate-aligned."
+    - source: "Theorem 1.1 ((1) <=> (2), automatic orbit density)"
+      lean: "Mathoverflow437947.wonderfulCompactification_isToric_iff_faithfulMaxTorus"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Proves that Y_{A, G} is a projective toric variety if and only if it admits any faithful regular (C^*)^{n - 1}-action, with no open-dense-orbit assumption imposed a priori."
+    - source: "Theorem 1.3 (coordinate-alignment iff distributivity)"
+      lean: "Mathoverflow437947.isCoordinateAligned_iff_distributive"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Proves that a finite set of subspaces G of C^n is coordinate-aligned if and only if the subspace sublattice generated by blownUpLocus G under sum and intersection is distributive."
+    - source: "Theorem 1.3 (distributive-sublattice toric criterion)"
+      lean: "Mathoverflow437947.wonderfulCompactification_isToric_iff_distributive"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Proves that Y_{A, G} is a projective toric variety if and only if the sublattice of Submodule C (C^n) generated by blownUpLocus G is distributive."
+    - source: "Theorem 1.4(1) (blown-up locus invariance)"
+      lean: "Mathoverflow437947.biregularIso_of_eq_blownUpLocus"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Proves that any two wonderful compactifications in C^n (n >= 1) with equal blown-up building loci blownUpLocus G1 = blownUpLocus G2 are biregularly isomorphic."
+    - source: "Theorem 1.4(2) (Postnikov nestohedral Booleanization)"
+      lean: "Mathoverflow437947.postnikov_booleanization"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Proves that for any building set G of an essential arrangement A in C^n aligned to a basis b, the index supports close to a Postnikov building set F containing Finset.univ and Y_{A, G} is biregularly isomorphic to the Boolean nestohedral compactification Y_{B(b), G_F}."
+    - source: "Theorem 1.5 (G_max alignment dichotomy)"
+      lean: "Mathoverflow437947.maximalBuildingSet_aligned_dichotomy"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Proves that maximalBuildingSet A is a building set of A, is coordinate-aligned for n >= 3 if and only if |A| = n, and is always coordinate-aligned for n <= 2."
+    - source: "Theorem 1.5 (G_max toric dichotomy)"
+      lean: "Mathoverflow437947.maximalBuildingSet_isToric_iff"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Proves that Y_{A, G_max(A)} is a projective toric variety for n >= 3 if and only if |A| = n (A is Boolean), and is always toric for n <= 2."
+    - source: "Lemma 5.1 (G_min building set and minimality)"
+      lean: "Mathoverflow437947.minimalBuildingSet_isBuildingSet"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Proves that for every n >= 1 and essential arrangement A in C^n, minimalBuildingSet A is a De Concini-Procesi building set of A and is contained in every building set G of A."
+    - source: "Theorem 1.6(1) (graphic alignment iff block host tree)"
+      lean: "Mathoverflow437947.graphicMinimal_aligned_iff_hasBlockHostTree"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Proves that for every connected simple graph Gamma on Fin (n + 1) (n >= 1), graphicArrangement Gamma is essential and its minimal building set is coordinate-aligned if and only if Gamma admits a block host tree."
+    - source: "Theorem 1.6(1) (graphic minimal toric iff block host tree)"
+      lean: "Mathoverflow437947.graphicMinimal_isToric_iff_hasBlockHostTree"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Proves that for every connected simple graph Gamma on Fin (n + 1) (n >= 1), Y_{A(Gamma), G_min} is a projective toric variety if and only if the hypergraph of proper 2-connected induced blocks admits a host tree on Fin (n + 1)."
+    - source: "Theorem 1.6(2) (braid arrangement alignment and grading)"
+      lean: "Mathoverflow437947.braidArrangement_aligned_and_grading"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Proves that the braid arrangement A(K_{n + 1}) (n >= 1) is essential, any building set G of A(K_{n + 1}) is coordinate-aligned if and only if n + 1 <= 3, and for n >= 3 no building set admits a compatible 2-grading."
+    - source: "Theorem 1.6(2) (braid dichotomy and torus rigidity)"
+      lean: "Mathoverflow437947.braidArrangement_isToric_iff"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Proves that for every building set G of the braid arrangement A(K_{n + 1}) (n >= 1), Y_{A(K_{n + 1}), G} is toric if and only if n + 1 <= 3, and for n + 1 >= 4 admits no faithful regular C^*-action."
+    - source: "Theorem 1.7(1) (rank-3 alignment criterion)"
+      lean: "Mathoverflow437947.rankThree_aligned_iff"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Proves that in C^3, G is coordinate-aligned if and only if |blownUpLocus G| <= 2, or |blownUpLocus G| = 3 and the three lines in blownUpLocus G span C^3."
+    - source: "Theorem 1.7(1) (rank-3 toric criterion)"
+      lean: "Mathoverflow437947.rankThree_isToric_iff"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Proves that for every essential arrangement A in C^3 and building set G of A, Y_{A, G} is a projective toric variety if and only if |blownUpLocus G| <= 2, or |blownUpLocus G| = 3 and the three blown-up lines span C^3."
+    - source: "Theorem 1.7(2) (frame-disjoint permutohedral minimal locus)"
+      lean: "Mathoverflow437947.exists_large_frameDisjoint_permutohedral_minimal"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Constructs for every n >= 3 and M an essential non-supersolvable arrangement A in C^n with |A| >= M disjoint from the standard Boolean frame whose minimal building set has exact standard permutohedral blown-up locus of size 2^n - n - 2."
+    - source: "Theorem 1.7(2) (frame-disjoint permutohedral toric models)"
+      lean: "Mathoverflow437947.exists_large_frameDisjoint_permutohedral_toric"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Proves that for every n >= 3 and M there exists an essential non-supersolvable frame-disjoint arrangement A in C^n with |A| >= M whose minimal wonderful compactification is toric and biregularly isomorphic to the (n - 1)-dimensional permutohedral variety."
+    - source: "Theorem 1.8(1) ((3, 9) lattice-isomorphic alignment separation)"
+      lean: "Mathoverflow437947.exists_latticeIso_nine_minimal_sep"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Constructs essential 9-hyperplane arrangements A1, A2 in C^3 with order-isomorphic intersection lattices where minimalBuildingSet A1 is coordinate-aligned while minimalBuildingSet A2 is not aligned yet admits a compatible 2-grading."
+    - source: "Theorem 1.8(1) ((3, 9) matroid non-invariance of toricity)"
+      lean: "Mathoverflow437947.exists_latticeIso_nine_minimal_toric_sep"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Proves existence of essential 9-hyperplane arrangements A1, A2 in C^3 with L(A1) ~= L(A2) such that Y_{A1, G_min} is a projective toric variety while Y_{A2, G_min} is not toric yet carries a faithful regular C^*-action."
+    - source: "Theorem 1.8(2) (|A| <= 8 alignment invariance in rank 3)"
+      lean: "Mathoverflow437947.latticeIso_minimal_aligned_iff_of_le_eight"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Proves that for any essential arrangements A1, A2 in C^3 with |A1| <= 8 and order-isomorphic intersection lattices, minimalBuildingSet A1 is coordinate-aligned if and only if minimalBuildingSet A2 is."
+    - source: "Theorem 1.8(2) (sharpness of (3, 9) for |A| <= 8)"
+      lean: "Mathoverflow437947.latticeIso_minimal_isToric_iff_of_le_eight"
+      module: "Mathoverflow437947"
+      status: "complete"
+      note: "Proves that for any essential arrangements A1, A2 in C^3 with |A1| <= 8 and L(A1) ~= L(A2), Y_{A1, G_min} is a projective toric variety if and only if Y_{A2, G_min} is."
